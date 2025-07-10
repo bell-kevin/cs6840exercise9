@@ -17,9 +17,8 @@
 }
 
 \title{Exercise 5.20: Checking $TS\models\phi$ via GNBA Construction}
-\author{Kevin Bell \\ Tyler Earl}
+\author{Kevin Bell and Tyler Earl}
 \date{}
-
 \begin{document}
 \maketitle
 
@@ -50,9 +49,7 @@
   \node[below] at (s3.south) {$\{a\}$};
 \end{tikzpicture}
 \end{center}
-We consider the LTL formula \[\varphi = \Box\bigl(a \rightarrow (\neg b \;\mathcal{U}\;(a \wedge b))\bigr)
-\]
-over the set \(\mathit{AP}=\{a,b\}\) of atomic propositions, and we want to check \(TS\models\varphi\) for the transition system above.
+We consider the LTL formula $\varphi = \Box\bigl(a \rightarrow (\neg b \;\mathcal{U}\;(a \wedge b))\bigr)$ over the set \(\mathit{AP}=\{a,b\}\) of atomic propositions, and we want to check \(TS\models\varphi\) for the transition system above.
 
 \begin{enumerate}
   \item[(a)] To check \(TS\models\varphi\), convert \(\neg\varphi\) into an equivalent LTL formula \(\psi\) under the grammar
@@ -61,30 +58,31 @@ over the set \(\mathit{AP}=\{a,b\}\) of atomic propositions, and we want to chec
   \]
   and then build \(\mathrm{closure}(\psi)\).
 
-  \textbf{Transform the negation:}
+  Transform the negation $\neg\varphi = \neg\Box\bigl(a \to (\neg b\,U\,(a\land b))\bigr)$ into an equivalent LTL-formula according to the basic LTL-syntax:
+
 
 \[
 \begin{aligned}
 \lnot \varphi &= \lnot \Box \big( a \rightarrow (\lnot b\ \mathcal{U}\ (a \land b)) \big) \\
 &\equiv \Diamond \lnot \big( \lnot a \lor (\lnot b\ \mathcal{U}\ (a \land b)) \big) \\
 &\equiv \Diamond \big( a \land \lnot (\lnot b\ \mathcal{U}\ (a \land b)) \big) \\
-&\equiv \text{true}\ \mathcal{U}\ \big( a \land \lnot (\lnot b\ \mathcal{U}\ (a \land b)) \big) \\
-&\phantom{\equiv}\qquad\qquad\quad \underbrace{\vphantom{\big( a \land \lnot (\lnot b\ \mathcal{U}\ (a \land b)) \big)}}_{\psi}
+&
+  \underbrace{
+    \equiv \text{true}\ \mathcal{U}\ \big( a \land \lnot (\lnot b\ \mathcal{U}\ (a \land b)) \big)
+  }_{\psi}
 \end{aligned}
 \]
-
-\textbf{We then compute the closure:}
+We then compute the closure:
 \[
 \begin{aligned}
 \mathrm{closure}(\psi) = \{\, &\text{true},\ \text{false},\ a,\ \lnot a,\ b,\ \lnot b,\\
 & a \land b,\ \lnot(a \land b),\ \lnot b\ \mathcal{U}\ (a \land b),\ \lnot(\lnot b\ \mathcal{U}\ (a \land b)),\\
-& a \land \lnot(\lnot b\ \mathcal{U}\ (a \land b)),\ \lnot(a \land \lnot(\lnot b\ \mathcal{U}\ (a \land b))),\\
-& \psi,\ \lnot \psi\ \}
+& a \land \lnot(\lnot b\ \mathcal{U}\ (a \land b)),\ \lnot(a \land \lnot(\lnot b\ \mathcal{U}\ (a \land b))),\ \psi,\ \lnot \psi\ \}
 \end{aligned}
 \]
 
-
-  \item[(b)] Give the elementary sets with respect to \(\mathrm{closure}(\psi)\)! The elementary sets are as follows:
+\newpage
+  \item[(b)] Give the elementary sets with respect to \(\mathrm{closure}(\psi)\)! \\ The elementary sets are as follows:
 
   \begin{table}[H]
   \centering
