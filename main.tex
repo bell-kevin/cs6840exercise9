@@ -72,6 +72,7 @@ over the set $\mathit{AP} = \{ a, b \}$ of atomic propositions, and we want to c
     
 
     \item[(b)] Give the elementary sets with respect to $\operatorname{closure}(\psi)$!
+    The elementary sets are as follows:
 \begin{table}[h]
 \centering
 \begin{tabular}{c|*{6}{>{$}c<{$}}}
@@ -99,7 +100,19 @@ B_{11} &1&1&1&1&0&1
     \item[(c)] Construct the GNBA $G_\psi$.
 
 
-
+The elementary sets form the states of the GNBA $G_\psi=(Q,2^{AP},\delta,Q_0,\mathcal{F})$ for the \emph{negated} formula $\psi$:
+\[
+\begin{aligned}
+Q &= \{E_{1},E_{2},\dots,E_{11}\},\\
+Q_0 &= \{E\in Q\mid \neg\psi\in E\text{ and }\true\in E\}
+      = \{E_{2},E_{4},E_{6},E_{7},E_{9},E_{11}\},\\
+\mathcal{F} &= \{F_{\neg b\,U\,(a\land b)},\,F_{\psi}\},\\
+F_{\neg b\,U\,(a\land b)}
+&= \{E_i\mid \neg b\,\mathbf{U}\,(a\land b)\notin E_i\},\\
+F_{\psi}
+&= \{E_i\mid \psi\notin E_i\}.
+\end{aligned}
+\]
 
 
     
