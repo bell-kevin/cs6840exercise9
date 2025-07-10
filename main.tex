@@ -1,0 +1,89 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+%--- tikz diagram packages ---
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\tikzset{
+  state/.style={circle, draw, minimum size=1.2cm, inner sep=1pt},
+  >=Stealth,
+  every loop/.style={looseness=12}
+}
+
+\title{Exercise 5.20: Checking $TS\models\phi$ via GNBA Construction}
+\author{Kevin Bell \\ Tyler Earl}
+\date{}
+
+\begin{document}
+\maketitle
+
+%--- Insert transition system diagram ---
+\begin{center}
+\begin{tikzpicture}[node distance=3cm and 3cm, on grid]
+  % states
+  \node[state]               (s0) {$s_0$};
+  \node[state] [right=of s0] (s1) {$s_1$};
+  \node[state] [below=of s1] (s2) {$s_2$};
+  \node[state] [below=of s0] (s3) {$s_3$};
+
+  % initial arrow
+  \draw[->] ($(s0.north)+(0,5mm)$) -- (s0.north);
+
+  % transitions
+  \draw[->] (s0) -- (s1);
+  \draw[->] (s1) -- (s2);
+  \draw[->] (s2) edge[loop right] (s2);
+  \draw[->] (s2) -- (s3);
+  \draw[->] (s3) edge[bend left] (s0);
+  \draw[->] (s0) edge[bend left] (s3);
+
+  % labels on states
+  \node[left]  at (s0.west)  {$\emptyset$};
+  \node[above] at (s1.north) {$\{b\}$};
+  \node[below] at (s2.south) {$\{a,b\}$};
+  \node[below] at (s3.south) {$\{a\}$};
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+We consider the LTL formula
+\[
+\varphi = \Box\left(a \rightarrow (\neg b \ \mathcal{U} \ (a \wedge b))\right)
+\]
+over the set $\mathit{AP} = \{ a, b \}$ of atomic propositions, and we want to check $TS \models \varphi$ for the transition system outlined above.
+
+\begin{enumerate}
+    \item[(a)] To check $TS \models \varphi$, convert $\neg\varphi$ into an equivalent LTL formula $\psi$ which is constructed according to the following grammar:
+    \[
+    \Phi ::= \mathit{true} \mid \mathit{false} \mid a \mid b \mid \Phi \wedge \Phi \mid \neg\Phi \mid \bigcirc \Phi \mid \Phi\ \mathcal{U}\ \Phi
+    \]
+    Then construct $\operatorname{closure}(\psi)$.
+
+
+
+
+
+
+
+    
+
+    \item[(b)] Give the elementary sets with respect to $\operatorname{closure}(\psi)$!
+
+
+
+
+    
+
+    \item[(c)] Construct the GNBA $G_\psi$.
+
+
+
+
+
+    
+\end{enumerate}
+\end{document}
