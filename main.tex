@@ -112,19 +112,24 @@ We then compute the closure:
   
  
   
-  The elementary sets form the states of the GNBA \(G_{\neg\psi}=(Q,2^{AP},\delta,Q_0,\mathcal{F})\) for the negated formula:
-  \[
+  The elementary sets form the states of the GNBA \(G_{\neg\psi}=(Q,2^{AP},\delta,Q_0,\mathcal{F})\). We have
+ \[
     \begin{aligned}
-      Q &= \{E_{1},E_{2},\dots,E_{11}\},\\
-      Q_0 &= \{E\in Q\mid \neg\psi\in E\text{ and }\true\in E\}
-            = \{E_{2},E_{4},E_{6},E_{7},E_{9},E_{11}\},\\
-      \mathcal{F} &= \{F_{\neg b\,U\,(a\land b)},\,F_{\psi}\},\\
+      Q &= \{B_{1},B_{2},\dots,B_{11}\}\\
+      Q_0 &=  \{B_{2},B_{4},B_{6},B_{7},B_{9},B_{11}\}\\
+      \mathcal{F} &= \{F_{\neg b\,U\,(a\land b)},\,F_{\psi}\}, where \\
       F_{\neg b\,U\,(a\land b)}
-      &= \{E_i\mid \neg b\,\mathbf{U}\,(a\land b)\notin E_i\},\\
+      &= \{B_{1}, B_{2}, B_{5}, B_{6}, B_{7}, B_{10}, B_{11} \}\\
       F_{\psi}
-      &= \{E_i\mid \psi\notin E_i\}.
+      &= \{B_{1}, B_{3}, B_{5}, B_{7}, B_{8}, B_{10}\}
     \end{aligned}
   \]
+
+
+
+
+  
+
 \end{enumerate}
 
 \end{document}
