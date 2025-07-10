@@ -4,6 +4,9 @@
 \usepackage{geometry}
 \geometry{margin=1in}
 
+% float package for [H] placement
+\usepackage{float}
+
 %--- tikz diagram packages ---
 \usepackage{tikz}
 \usetikzlibrary{calc,arrows.meta,positioning}
@@ -47,74 +50,60 @@
   \node[below] at (s3.south) {$\{a\}$};
 \end{tikzpicture}
 \end{center}
-
-\bigskip
-
-We consider the LTL formula
-\[
-\varphi = \Box\left(a \rightarrow (\neg b \ \mathcal{U} \ (a \wedge b))\right)
+We consider the LTL formula \[\varphi = \Box\bigl(a \rightarrow (\neg b \;\mathcal{U}\;(a \wedge b))\bigr)
 \]
-over the set $\mathit{AP} = \{ a, b \}$ of atomic propositions, and we want to check $TS \models \varphi$ for the transition system outlined above.
+over the set \(\mathit{AP}=\{a,b\}\) of atomic propositions, and we want to check \(TS\models\varphi\) for the transition system above.
 
 \begin{enumerate}
-    \item[(a)] To check $TS \models \varphi$, convert $\neg\varphi$ into an equivalent LTL formula $\psi$ which is constructed according to the following grammar:
-    \[
-    \Phi ::= \mathit{true} \mid \mathit{false} \mid a \mid b \mid \Phi \wedge \Phi \mid \neg\Phi \mid \bigcirc \Phi \mid \Phi\ \mathcal{U}\ \Phi
-    \]
-    Then construct $\operatorname{closure}(\psi)$.
+  \item[(a)] To check \(TS\models\varphi\), convert \(\neg\varphi\) into an equivalent LTL formula \(\psi\) under the grammar
+  \[
+    \Phi ::= \mathit{true}\mid\mathit{false}\mid a\mid b\mid \Phi\wedge\Phi\mid \neg\Phi\mid \bigcirc\Phi\mid \Phi\;\mathcal{U}\;\Phi
+  \]
+  and then build \(\mathrm{closure}(\psi)\).
 
+  \item[(b)] Give the elementary sets with respect to \(\mathrm{closure}(\psi)\)! The elementary sets are as follows:
 
+  \begin{table}[H]
+  \centering
+  \begin{tabular}{l|c|c|c|c|c|c}
+       & $a$ & $b$ & $a\land b$ 
+           & $\neg b\;U\;(a\land b)$ 
+           & $a\land\neg\bigl(\neg b\;U\;(a\land b)\bigr)$ 
+           & $\psi$ \\
+  \hline
+  $B_1$   & 0 & 0 & 0 & 0 & 0 & 0 \\
+  $B_2$   & 0 & 0 & 0 & 0 & 0 & 1 \\
+  $B_3$   & 0 & 0 & 0 & 1 & 0 & 0 \\
+  $B_4$   & 0 & 0 & 0 & 1 & 0 & 1 \\
+  $B_5$   & 0 & 1 & 0 & 0 & 0 & 0 \\
+  $B_6$   & 0 & 1 & 0 & 0 & 0 & 1 \\
+  $B_7$   & 1 & 0 & 0 & 0 & 1 & 1 \\
+  $B_8$   & 1 & 0 & 0 & 1 & 0 & 1 \\
+  $B_9$   & 1 & 0 & 0 & 1 & 0 & 1 \\
+  $B_{10}$& 1 & 1 & 1 & 1 & 0 & 0 \\
+  $B_{11}$& 1 & 1 & 1 & 1 & 0 & 1 \\
+  \end{tabular}
+  \end{table}
 
+  \bigskip
 
-
-
-
-    
-
-    \item[(b)] Give the elementary sets with respect to $\operatorname{closure}(\psi)$!
-    The elementary sets are as follows:
-\begin{table}[ht]
-\centering
-\begin{tabular}{l|c|c|c|c|c|c}
-     & $a$ & $b$ & $a\land b$ 
-         & $\neg b\;U\;(a\land b)$ 
-         & $a\land\neg\bigl(\neg b\;U\;(a\land b)\bigr)$ 
-         & $\psi$ \\
-\hline
-$B_1$   & 0 & 0 & 0 & 0 & 0 & 0 \\
-$B_2$   & 0 & 0 & 0 & 0 & 0 & 1 \\
-$B_3$   & 0 & 0 & 0 & 1 & 0 & 0 \\
-$B_4$   & 0 & 0 & 0 & 1 & 0 & 1 \\
-$B_5$   & 0 & 1 & 0 & 0 & 0 & 0 \\
-$B_6$   & 0 & 1 & 0 & 0 & 0 & 1 \\
-$B_7$   & 1 & 0 & 0 & 0 & 1 & 1 \\
-$B_8$   & 1 & 0 & 0 & 1 & 0 & 1 \\
-$B_9$   & 1 & 0 & 0 & 1 & 0 & 1 \\
-$B_{10}$& 1 & 1 & 1 & 1 & 0 & 0 \\
-$B_{11}$& 1 & 1 & 1 & 1 & 0 & 1 \\
-\end{tabular}
-\caption{Elementary sets and truth-values for each subformula}
-\end{table}
-    
-
-    \item[(c)] Construct the GNBA $G_\psi$.
-
-
-The elementary sets form the states of the GNBA $G_\neg \psi=(Q,2^{AP},\delta,Q_0,\mathcal{F})$ for the \emph{negated} formula $\psi$:
-\[
-\begin{aligned}
-Q &= \{E_{1},E_{2},\dots,E_{11}\},\\
-Q_0 &= \{E\in Q\mid \neg\psi\in E\text{ and }\true\in E\}
-      = \{E_{2},E_{4},E_{6},E_{7},E_{9},E_{11}\},\\
-\mathcal{F} &= \{F_{\neg b\,U\,(a\land b)},\,F_{\psi}\},\\
-F_{\neg b\,U\,(a\land b)}
-&= \{E_i\mid \neg b\,\mathbf{U}\,(a\land b)\notin E_i\},\\
-F_{\psi}
-&= \{E_i\mid \psi\notin E_i\}.
-\end{aligned}
-\]
-
-
-    
+  \item[(c)] Construct the GNBA \(G_\psi\).
+  
+ 
+  
+  The elementary sets form the states of the GNBA \(G_{\neg\psi}=(Q,2^{AP},\delta,Q_0,\mathcal{F})\) for the negated formula:
+  \[
+    \begin{aligned}
+      Q &= \{E_{1},E_{2},\dots,E_{11}\},\\
+      Q_0 &= \{E\in Q\mid \neg\psi\in E\text{ and }\true\in E\}
+            = \{E_{2},E_{4},E_{6},E_{7},E_{9},E_{11}\},\\
+      \mathcal{F} &= \{F_{\neg b\,U\,(a\land b)},\,F_{\psi}\},\\
+      F_{\neg b\,U\,(a\land b)}
+      &= \{E_i\mid \neg b\,\mathbf{U}\,(a\land b)\notin E_i\},\\
+      F_{\psi}
+      &= \{E_i\mid \psi\notin E_i\}.
+    \end{aligned}
+  \]
 \end{enumerate}
+
 \end{document}
