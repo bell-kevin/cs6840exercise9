@@ -10,7 +10,7 @@
 \tikzset{
   state/.style={circle, draw, minimum size=1.2cm, inner sep=1pt},
   >=Stealth,
-  every loop/.style={looseness=12}
+  every loop/.style={looseness=6}
 }
 
 \title{Exercise 5.20: Checking $TS\models\phi$ via GNBA Construction}
@@ -92,15 +92,13 @@ B_{9}  &1&0&0&1&0&1\\
 B_{10} &1&1&1&1&0&0\\
 B_{11} &1&1&1&1&0&1
 \end{tabular}
-
-
-
+\end{table}
     
 
     \item[(c)] Construct the GNBA $G_\psi$.
 
 
-The elementary sets form the states of the GNBA $G_\psi=(Q,2^{AP},\delta,Q_0,\mathcal{F})$ for the \emph{negated} formula $\psi$:
+The elementary sets form the states of the GNBA $G_\neg \psi=(Q,2^{AP},\delta,Q_0,\mathcal{F})$ for the \emph{negated} formula $\psi$:
 \[
 \begin{aligned}
 Q &= \{E_{1},E_{2},\dots,E_{11}\},\\
