@@ -16,6 +16,8 @@
   every loop/.style={looseness=6}
 }
 
+\usepackage{adjustbox} % <--- ADD THIS LINE
+
 \title{Exercise 5.20: Checking $TS\models\phi$ via GNBA Construction}
 \author{Kevin Bell and Tyler Earl}
 \date{}
@@ -59,7 +61,6 @@ We consider the LTL formula $\varphi = \Box\bigl(a \rightarrow (\neg b \;\mathca
   and then build \(\mathrm{closure}(\psi)\).
 
   Transform the negation $\neg\varphi = \neg\Box\bigl(a \to (\neg b\,U\,(a\land b))\bigr)$ into an equivalent LTL-formula according to the basic LTL-syntax:
-
 
 \[
 \begin{aligned}
@@ -110,8 +111,6 @@ We then compute the closure:
 
   \item[(c)] Construct the GNBA \(G_\psi\).
   
- 
-  
   The elementary sets form the states of the GNBA \(G_{\neg\psi}=(Q,2^{AP},\delta,Q_0,\mathcal{F})\). We have
  \[
     \begin{aligned}
@@ -125,10 +124,28 @@ We then compute the closure:
     \end{aligned}
   \]
 
+  The transition relation is given as follows:
 
-
-
-  
+  % ----------- TRANSITION TABLE WITH ADJUSTBOX ---------------
+ \begin{table}[H]
+\centering
+\begin{tabular}{c|*{11}{c|}}
+   & $B_{1}$ & $B_{2}$ & $B_{3}$ & $B_{4}$ & $B_{5}$ & $B_{6}$ & $B_{7}$ & $B_{8}$ & $B_{9}$ & $B_{10}$ & $B_{11}$ \\
+\hline
+$B_{1}$  & $\varnothing$ &            &            &            & $\varnothing$ &            &            &            &            &             &             \\ \hline
+$B_{2}$  &               & $\varnothing$ &            &            &               & $\varnothing$ & $\varnothing$ &            &            &             &             \\ \hline
+$B_{3}$  &               &            & $\varnothing$ &            &               &            &            & $\varnothing$ &            & $\varnothing$ &             \\ \hline
+$B_{4}$  &               &            &            & $\varnothing$ &               &            &            &            & $\varnothing$ &             & $\varnothing$ \\ \hline
+$B_{5}$  & $\{b\}$      &   &   $\{b\}$         &   & $\{b\}$      &            &    &   $\{b\}$         &            & $\{b\}$    &             \\ \hline
+$B_{6}$  &               & $\{b\}$   &            &   $\{b\}$         &       & $\{b\}$   & $\{b\}$   &            &     $\{b\}$       &             & $\{b\}$    \\ \hline
+$B_{7}$  & $\{a\}$      & $\{a\}$   &    &    & $\{a\}$      & $\{a\}$   & $\{a\}$   &            &            &             &             \\ \hline
+$B_{8}$  &               &            &    $\{a\}$        &            &               &            &            & $\{a\}$   &            & $\{a\}$    &             \\ \hline
+$B_{9}$  &               &            &            & $\{a\}$   &               &            &            &            & $\{a\}$   &             & $\{a\}$    \\ \hline
+$B_{10}$ & $\{a,b\}$    &  &   $\{a,b\}$         &  & $\{a,b\}$    &            & &   $\{a,b\}$         &  & $\{a,b\}$  &             \\ \hline
+$B_{11}$ &               & $\{a,b\}$ &  & $\{a,b\}$ &     & $\{a,b\}$ & $\{a,b\}$ &  & $\{a,b\}$ &  & $\{a,b\}$  \\ \hline
+\end{tabular}
+\end{table}
+  % ------------------------------------------------------------
 
 \end{enumerate}
 
