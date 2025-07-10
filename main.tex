@@ -73,25 +73,27 @@ over the set $\mathit{AP} = \{ a, b \}$ of atomic propositions, and we want to c
 
     \item[(b)] Give the elementary sets with respect to $\operatorname{closure}(\psi)$!
     The elementary sets are as follows:
-\begin{table}[h]
+\begin{table}[ht]
 \centering
-\begin{tabular}{c|*{6}{>{$}c<{$}}}
-    & a & b & a\land b 
-      & \neg b\,\mathbf{U}\,(a\land b) 
-      & a\land\neg(\neg b\,\mathbf{U}\,(a\land b)) 
-      & \psi\\ \hline
-B_{1}  &0&0&0&0&0&0\\
-B_{2}  &0&0&0&0&0&1\\
-B_{3}  &0&0&0&1&0&0\\
-B_{4}  &0&0&0&1&0&1\\
-B_{5}  &0&1&0&0&0&0\\
-B_{6}  &0&1&0&0&0&1\\
-B_{7}  &1&0&0&0&1&1\\
-B_{8}  &1&0&0&1&0&0\\
-B_{9}  &1&0&0&1&0&1\\
-B_{10} &1&1&1&1&0&0\\
-B_{11} &1&1&1&1&0&1
+\begin{tabular}{l|c|c|c|c|c|c}
+     & $a$ & $b$ & $a\land b$ 
+         & $\neg b\;U\;(a\land b)$ 
+         & $a\land\neg\bigl(\neg b\;U\;(a\land b)\bigr)$ 
+         & $\psi$ \\
+\hline
+$B_1$   & 0 & 0 & 0 & 0 & 0 & 0 \\
+$B_2$   & 0 & 0 & 0 & 0 & 0 & 1 \\
+$B_3$   & 0 & 0 & 0 & 1 & 0 & 0 \\
+$B_4$   & 0 & 0 & 0 & 1 & 0 & 1 \\
+$B_5$   & 0 & 1 & 0 & 0 & 0 & 0 \\
+$B_6$   & 0 & 1 & 0 & 0 & 0 & 1 \\
+$B_7$   & 1 & 0 & 0 & 0 & 1 & 1 \\
+$B_8$   & 1 & 0 & 0 & 1 & 0 & 1 \\
+$B_9$   & 1 & 0 & 0 & 1 & 0 & 1 \\
+$B_{10}$& 1 & 1 & 1 & 1 & 0 & 0 \\
+$B_{11}$& 1 & 1 & 1 & 1 & 0 & 1 \\
 \end{tabular}
+\caption{Elementary sets and truth-values for each subformula}
 \end{table}
     
 
